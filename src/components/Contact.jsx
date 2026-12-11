@@ -1,7 +1,9 @@
 import { useRef, useState } from 'react';
-import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
+import { motion, useScroll, useTransform, useMotionValueEvent, AnimatePresence } from 'framer-motion';
 import { Mail, Phone, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
+import { ScrambleText } from './TextMotion';
+import { LAZY_EASE } from '../utils/motion';
 
 const contactChannels = [
   {
@@ -73,7 +75,7 @@ const Contact = ({ onExplorePotential }) => {
   const handleNodeClick = (idx) => {
     isClicking.current = true;
     setActiveIdx(idx);
-    // Target rotation to center the selected node at the top/right active zone (0 degrees)
+    // Target rotation to center the selected node at the right active zone (0 degrees)
     const targetAngle = -idx * 90;
     setRotation(targetAngle);
 
@@ -87,26 +89,28 @@ const Contact = ({ onExplorePotential }) => {
 
   return (
     <section ref={containerRef} id="contact" className="contact-section-v3">
-      <div className="contact-v3-header">
-        <div className="contact-eyebrow">GET IN TOUCH</div>
-        <motion.h2 
-          className="section-title"
-          initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
+      <header className="contact-v3-header">
+        <motion.h2
+          className="contact-big-title"
+          initial={{ opacity: 0.25, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.85, ease: LAZY_EASE }}
         >
-          <span className="title-solid">Contact</span>{' '}
-          <span className="title-outline">Me.</span>
+          <span className="contact-title-solid">GET IN </span>
+          <span className="contact-title-accent">TOUCH</span>
         </motion.h2>
-      </div>
+        <p className="contact-v3-subtitle">
+          Direct channels for collaborations, engineering roles, and product inquiries.
+        </p>
+      </header>
 
       <div className="contact-grid-v3">
-        {/* Left Column: Spin Wheel */}
+        {/* Left Column: Interactive Spin Wheel */}
         <div className="wheel-viewport">
           <div className="wheel-outer-ring">
             {/* Spinning core */}
-            <motion.div 
+            <motion.div
               className="wheel-inner-core"
               animate={{ rotate: rotation }}
               transition={{ type: "spring", stiffness: 90, damping: 18 }}
@@ -117,7 +121,7 @@ const Contact = ({ onExplorePotential }) => {
               {/* Orbital Nodes */}
               {contactChannels.map((channel, idx) => {
                 const nodeAngleRad = (idx * 90 * Math.PI) / 180;
-                const radius = 135; // px radius
+                const radius = 112; // px radius scaled cleanly for 1-page viewport fit
                 const x = radius * Math.cos(nodeAngleRad);
                 const y = radius * Math.sin(nodeAngleRad);
                 const isActive = activeIdx === idx;
@@ -125,22 +129,24 @@ const Contact = ({ onExplorePotential }) => {
                 return (
                   <motion.button
                     key={channel.id}
+                    type="button"
+                    aria-label={channel.label}
                     className={`wheel-node ${isActive ? 'active' : ''}`}
                     onClick={() => handleNodeClick(idx)}
                     style={{
                       x: `calc(-50% + ${x}px)`,
                       y: `calc(-50% + ${y}px)`,
-                      border: `2px solid ${isActive ? channel.color : 'rgba(255,255,255,0.1)'}`,
+                      border: `2px solid ${isActive ? channel.color : 'rgba(255,255,255,0.12)'}`,
                       boxShadow: isActive ? `0 0 20px rgba(${channel.color_rgb}, 0.4)` : 'none'
                     }}
                     animate={{ rotate: -rotation }}
                     transition={{ type: "spring", stiffness: 90, damping: 18 }}
-                    whileHover={{ scale: 1.1 }}
+                    whileHover={{ scale: 1.08 }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    <div 
+                    <div
                       className="node-icon-wrapper"
-                      style={{ color: isActive ? '#fff' : 'var(--text-secondary)' }}
+                      style={{ color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)' }}
                     >
                       {channel.icon}
                     </div>
@@ -150,7 +156,7 @@ const Contact = ({ onExplorePotential }) => {
             </motion.div>
 
             {/* Holographic Active Icon Display Core */}
-            <div 
+            <div
               className="hologram-display-core"
               style={{
                 borderColor: activeChannel.color,
@@ -169,7 +175,7 @@ const Contact = ({ onExplorePotential }) => {
               >
                 {activeChannel.icon}
               </motion.div>
-              <div 
+              <div
                 className="hologram-glow-dot"
                 style={{ backgroundColor: activeChannel.color }}
               />
@@ -177,98 +183,90 @@ const Contact = ({ onExplorePotential }) => {
           </div>
         </div>
 
-        {/* Right Column: HUD Channel detail panel */}
+        {/* Right Column: HUD Channel Detail Panel */}
         <div className="hud-panel-container">
-          <motion.div 
-            className="hud-details-card"
-            key={activeIdx}
-            initial={{ opacity: 0, x: 50, filter: 'blur(10px)' }}
-            animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            style={{
-              borderColor: `rgba(${activeChannel.color_rgb}, 0.25)`,
-              boxShadow: `0 15px 45px rgba(0, 0, 0, 0.3), inset 0 0 15px rgba(${activeChannel.color_rgb}, 0.05)`
-            }}
-          >
-            <div className="hud-header">
-              <span className="hud-channel-num" style={{ color: activeChannel.color }}>0{activeIdx + 1} //</span>
-              <span className="hud-channel-label" style={{ color: activeChannel.color }}>{activeChannel.label}</span>
-            </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              className="hud-details-card"
+              key={activeIdx}
+              initial={{ opacity: 0, x: 32 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -24 }}
+              transition={{ duration: 0.65, ease: LAZY_EASE }}
+              style={{
+                borderColor: `rgba(${activeChannel.color_rgb}, 0.28)`,
+                boxShadow: `0 15px 45px rgba(0, 0, 0, 0.35), inset 0 0 15px rgba(${activeChannel.color_rgb}, 0.06)`
+              }}
+            >
+              <div className="hud-header">
+                <span className="hud-channel-num" style={{ color: activeChannel.color }}>0{activeIdx + 1} //</span>
+                <span className="hud-channel-label" style={{ color: activeChannel.color }}>{activeChannel.label}</span>
+              </div>
 
-            <div className="hud-body">
-              <h3 className="hud-value">{activeChannel.value}</h3>
-              <p className="hud-desc">{activeChannel.desc}</p>
-            </div>
+              <div className="hud-body">
+                <h3 className="hud-value">{activeChannel.value}</h3>
+                <p className="hud-desc">{activeChannel.desc}</p>
+              </div>
 
-            <div className="hud-actions">
-              <a 
-                href={activeChannel.link} 
-                target="_blank" 
-                rel="noreferrer"
-                className="hud-action-btn"
-                style={{
-                  background: `rgba(${activeChannel.color_rgb}, 0.1)`,
-                  border: `1px solid ${activeChannel.color}`,
-                  color: '#fff',
-                  boxShadow: `0 0 15px rgba(${activeChannel.color_rgb}, 0.2)`
-                }}
-              >
-                <span>INITIATE CHANNEL</span>
-                <ArrowUpRight size={18} />
-              </a>
-            </div>
-          </motion.div>
+              <div className="hud-actions">
+                <a
+                  href={activeChannel.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hud-action-btn"
+                  style={{
+                    background: `rgba(${activeChannel.color_rgb}, 0.12)`,
+                    border: `1px solid ${activeChannel.color}`,
+                    color: 'var(--text-primary)',
+                    boxShadow: `0 0 15px rgba(${activeChannel.color_rgb}, 0.18)`
+                  }}
+                >
+                  <ScrambleText text="INITIATE CHANNEL" />
+                  <ArrowUpRight size={18} />
+                </a>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
-      {/* Social Links Row */}
-      <motion.div 
-        className="social-dock"
-        initial={{ opacity: 0, scale: 0.8 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.5, type: 'spring', stiffness: 100 }}
-      >
-        <span className="dock-label">Connect Elsewhere</span>
-        <div className="dock-icons">
-          {[
-            { icon: FaGithub, link: 'https://github.com/SanjeevSanju1311', brandClass: 'social-github' },
-            { icon: FaLinkedin, link: 'https://linkedin.com/in/sanjeevk1311', brandClass: 'social-linkedin' },
-            { icon: FaInstagram, link: 'https://www.instagram.com/kongu_sanju_?igsh=dzJ6Ym0xb29rb2Zs', brandClass: 'social-instagram' }
-          ].map((social, index) => (
-            <motion.a 
-              key={index}
-              href={social.link}
-              target="_blank"
-              rel="noreferrer"
-              className={`social-dock-icon ${social.brandClass}`}
-              whileHover={{ scale: 1.2, y: -10 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <social.icon size={24} />
-            </motion.a>
-          ))}
+      {/* Unified Aligned Bottom Bar: Social Links Left + Potential CTA Right */}
+      <div className="contact-bottom-bar">
+        <div className="social-dock">
+          <span className="dock-label">CONNECT ELSEWHERE</span>
+          <div className="dock-icons">
+            {[
+              { name: 'GitHub', icon: FaGithub, link: 'https://github.com/SanjeevSanju1311', brandClass: 'social-github' },
+              { name: 'LinkedIn', icon: FaLinkedin, link: 'https://linkedin.com/in/sanjeevk1311', brandClass: 'social-linkedin' },
+              { name: 'Instagram', icon: FaInstagram, link: 'https://www.instagram.com/kongu_sanju_?igsh=dzJ6Ym0xb29rb2Zs', brandClass: 'social-instagram' }
+            ].map((social) => (
+              <motion.a
+                key={social.name}
+                href={social.link}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={social.name}
+                title={social.name}
+                className={`social-dock-icon ${social.brandClass}`}
+                whileHover={{ scale: 1.12, y: -4 }}
+                whileTap={{ scale: 0.94 }}
+              >
+                <social.icon size={20} />
+              </motion.a>
+            ))}
+          </div>
         </div>
-      </motion.div>
 
-      {/* Explore Potential CTA */}
-      <motion.div
-        className="potential-cta-wrapper"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.6, duration: 0.8 }}
-      >
-        <button 
+        <button
+          type="button"
           onClick={onExplorePotential}
           className="potential-cta-btn premium-glass"
-          style={{ width: 'auto', outline: 'none' }}
         >
           <span className="btn-glow"></span>
-          <span>IF YOU HAVE MORE TIME, LOOK ON MY POTENTIAL</span>
+          <ScrambleText text="EXPLORE MY POTENTIAL" />
           <ArrowUpRight className="cta-arrow" size={18} />
         </button>
-      </motion.div>
+      </div>
     </section>
   );
 };

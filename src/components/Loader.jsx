@@ -1,105 +1,187 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const loadingPhrases = [
-  "DESIGN.",
-  "CODE.",
-  "IMPACT.",
-  "WELCOME TO MY PORTFOLIO!"
-];
+const CURTAIN_EASE = [0.76, 0, 0.24, 1];
+const SOFT_EASE = [0.22, 1, 0.36, 1];
+
+const PHRASES = ['Design', 'Engineer', 'Create'];
+const CURTAIN_COLUMNS = [0, 1, 2, 3, 4];
 
 const Loader = ({ onComplete }) => {
   const [progress, setProgress] = useState(0);
-  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [isCompleteLock, setIsCompleteLock] = useState(false);
 
   useEffect(() => {
-    const duration = 4000; // 4 seconds total
-    const interval = 40; // update every 40ms
-    const steps = duration / interval;
-    let currentStep = 0;
+    const duration = 4000; // 4.0s organic 60fps liquid fill
+    let frameId;
+    let lockTimer;
+    const startTime = performance.now();
 
-    const timer = setInterval(() => {
-      currentStep++;
-      const nextProgress = Math.min(Math.round((currentStep / steps) * 100), 100);
-      setProgress(nextProgress);
+    const tick = (now) => {
+      const elapsed = now - startTime;
+      const t = Math.min(elapsed / duration, 1);
 
-      if (nextProgress < 16) setPhraseIndex(0);
-      else if (nextProgress < 33) setPhraseIndex(1);
-      else if (nextProgress < 50) setPhraseIndex(2);
-      else setPhraseIndex(3);
+      // Gentle editorial S-curve easing for realistic ink fill pacing
+      const eased =
+        t < 0.5
+          ? 2 * t * t
+          : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
-      if (currentStep >= steps) {
-        clearInterval(timer);
-        setTimeout(onComplete, 1200); // give time for the cinematic transition
+      const value = Math.min(eased * 100, 100);
+      setProgress(value);
+
+      if (t < 1) {
+        frameId = requestAnimationFrame(tick);
+      } else {
+        setIsCompleteLock(true);
+        lockTimer = setTimeout(() => {
+          onComplete();
+        }, 550);
       }
-    }, interval);
+    };
 
-    return () => clearInterval(timer);
+    frameId = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      if (lockTimer) clearTimeout(lockTimer);
+    };
   }, [onComplete]);
+
+  const roundedProgress = Math.round(progress);
+  const formattedProgress = String(roundedProgress).padStart(2, '0');
+  const phraseIdx = progress < 34 ? 0 : progress < 72 ? 1 : 2;
 
   return (
     <motion.div
-      className="loader-container-v2"
+      className="loader-light-stage"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 1.5 } }}
+      exit={{ opacity: 1, transition: { duration: 1.05 } }}
+      aria-label="Loading portfolio"
     >
-      {/* Split screen panels */}
-      <motion.div 
-        className="loader-split-top"
-        exit={{ y: "-100%" }}
-        transition={{ duration: 1, ease: [0.76, 0, 0.24, 1], delay: 0.2 }}
-      />
-      <motion.div 
-        className="loader-split-bottom"
-        exit={{ y: "100%" }}
-        transition={{ duration: 1, ease: [0.76, 0, 0.24, 1], delay: 0.2 }}
-      />
-
-      <motion.div 
-        className="loader-content-wrapper"
-        exit={{ opacity: 0, scale: 0.9, filter: "blur(10px)" }}
-        transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-      >
-        <div className="loader-orbit-wrapper">
-          {/* Orbital Rings */}
-          <div className="loader-ring loader-ring-1"></div>
-          <div className="loader-ring loader-ring-2"></div>
-          <div className="loader-ring loader-ring-3"></div>
-
-          {/* Glowing Orb Center */}
-          <div className="loader-glow-orb"></div>
-
-          {/* Progress Number */}
-          <div className="loader-number-v2">
-            {progress}
-            <span className="percent-sign">%</span>
-          </div>
-        </div>
-
-        {/* Dynamic Text */}
-        <div className="loader-text-container">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={phraseIndex}
-              initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
-              transition={{ duration: 0.3 }}
-              className="loader-status-text"
-            >
-              {loadingPhrases[phraseIndex]}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Loading Bar (Sleek line) */}
-        <div className="loader-line-wrapper">
+      {/* 5 Staggered Studio-White Architectural Curtain Panels */}
+      <div className="loader-curtain-grid" aria-hidden="true">
+        {CURTAIN_COLUMNS.map((colIdx) => (
           <motion.div
-            className="loader-line-fill"
-            initial={{ width: 0 }}
-            animate={{ width: `${progress}%` }}
-            transition={{ ease: "linear", duration: 0.1 }}
-          />
+            key={colIdx}
+            className="loader-curtain-col"
+            initial={{ y: '0%' }}
+            exit={{
+              y: '-105%',
+              transition: {
+                duration: 0.88,
+                delay: 0.14 + colIdx * 0.065,
+                ease: CURTAIN_EASE
+              }
+            }}
+          >
+            <motion.span
+              className="loader-col-guide"
+              initial={{ scaleY: 0 }}
+              animate={{ scaleY: 1 }}
+              transition={{
+                duration: 1.1,
+                delay: 0.06 + colIdx * 0.08,
+                ease: SOFT_EASE
+              }}
+            />
+            <span className="loader-col-amber-lip" />
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Minimalist Centerpiece Typography & Rising Ink Progress */}
+      <motion.div
+        className="loader-center-stage"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{
+          opacity: 0,
+          y: -26,
+          filter: 'blur(6px)',
+          transition: { duration: 0.36, ease: CURTAIN_EASE }
+        }}
+        transition={{ duration: 0.75, ease: SOFT_EASE }}
+      >
+        {/* Tiny Minimal Studio Tag */}
+        <motion.span
+          className="loader-studio-kicker"
+          initial={{ opacity: 0, letterSpacing: '0.42em' }}
+          animate={{ opacity: 1, letterSpacing: '0.28em' }}
+          transition={{ duration: 0.9, ease: SOFT_EASE }}
+        >
+          PORTFOLIO EDITION
+        </motion.span>
+
+        {/* Giant Liquid-Ink Wordmark acting as the Progress Container */}
+        <div className="loader-wordmark-box">
+          {/* Base Hollow Stroke Layer */}
+          <span className="loader-wordmark-outline" aria-hidden="true">
+            SANJEEV
+          </span>
+
+          {/* Dynamic Rising Obsidian Ink Layer */}
+          <span
+            className="loader-wordmark-fill"
+            style={{
+              clipPath: `inset(${100 - progress}% 0% 0% 0%)`
+            }}
+            aria-hidden="true"
+          >
+            SANJEEV
+          </span>
+
+          {/* Razor Amber Waterline Meniscus sweeping bottom -> top */}
+          {progress > 1 && progress < 99.2 && (
+            <span
+              className="loader-ink-meniscus"
+              style={{ bottom: `${progress}%` }}
+              aria-hidden="true"
+            />
+          )}
+
+          {/* Completion Silk Sheen sweep across solidified SANJEEV */}
+          {isCompleteLock && (
+            <motion.span
+              className="loader-complete-sheen"
+              initial={{ x: '-110%', opacity: 0 }}
+              animate={{ x: '130%', opacity: [0, 1, 0] }}
+              transition={{ duration: 0.55, ease: SOFT_EASE }}
+              aria-hidden="true"
+            />
+          )}
+        </div>
+
+        {/* Sleek Hairline Progress & Minimal Split Readout */}
+        <div className="loader-meta-bar">
+          <div className="loader-hairline-track">
+            <div
+              className="loader-hairline-fill"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+
+          <div className="loader-meta-row">
+            <div className="loader-phrase-mask">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={PHRASES[phraseIdx]}
+                  className="loader-craft-word"
+                  initial={{ y: '100%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  exit={{ y: '-100%', opacity: 0 }}
+                  transition={{ duration: 0.35, ease: SOFT_EASE }}
+                >
+                  {PHRASES[phraseIdx]}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+
+            <div className="loader-counter-group">
+              <span className="loader-counter-digits">{formattedProgress}</span>
+              <span className="loader-counter-pct">%</span>
+            </div>
+          </div>
         </div>
       </motion.div>
     </motion.div>

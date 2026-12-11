@@ -104,6 +104,7 @@ const AppContent = () => {
     });
     
     lenisRef.current = lenis;
+    window.__lenis = lenis;
 
     function raf(time) {
       lenis.raf(time);
@@ -142,6 +143,7 @@ const AppContent = () => {
 
     return () => {
       lenis.destroy();
+      window.__lenis = null;
     };
   }, [currentView]);
 

@@ -1,210 +1,261 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMonitor, FiCode, FiZap, FiPenTool, FiArrowUpRight } from 'react-icons/fi';
-import aboutImage from '../assets/image.png';
+import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
+import IdentityCard3D from './IdentityCard3D';
+import { SplitWordsReveal, LineMaskReveal, SoftTextReveal, ScrambleText } from './TextMotion';
+import { LAZY_EASE } from '../utils/motion';
 
 const About = ({ onExplorePotential }) => {
-  const projectList = ["E-Commerce Platform", "AI Chat Dashboard", "Crypto Portfolio", "Social Connect", "Modern SaaS UI"];
-  const hackathonList = [
-    { name: "Smart India Hackathon", year: "2023" },
-    { name: "HackFest Delhi", year: "2024" },
-    { name: "CodeKshatra", year: "2022" },
-    { name: "DevScript 2.0", year: "2023" },
-    { name: "Global Dev Expo", year: "2024" }
+  const roles = [
+    "Software Developer",
+    "Frontend Developer",
+    "Backend Developer",
+    "Fullstack Developer",
+    "UI / UX Designer"
   ];
 
-  const [activeProjectIdx, setActiveProjectIdx] = useState(0);
-  const [activeHackIdx, setActiveHackIdx] = useState(0);
-  const [hoveredStat, setHoveredStat] = useState(null);
+  const [roleIdx, setRoleIdx] = useState(0);
 
   useEffect(() => {
-    let interval;
-    if (hoveredStat === 'projects') {
-      interval = setInterval(() => {
-        setActiveProjectIdx(prev => (prev + 1) % projectList.length);
-      }, 2000);
-    } else if (hoveredStat === 'hackathons') {
-      interval = setInterval(() => {
-        setActiveHackIdx(prev => (prev + 1) % hackathonList.length);
-      }, 2000);
-    }
-    return () => clearInterval(interval);
-  }, [hoveredStat, hackathonList.length, projectList.length]);
+    const timer = setInterval(() => {
+      setRoleIdx((prev) => (prev + 1) % roles.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, [roles.length]);
+
+  const containerRef = useRef(null);
 
   return (
-    <section id="about" className="about-strict-section">
-      
-      {/* Absolute Decorators */}
-      <div className="about-left-decorator">
-        <div className="text">BUILDING DIGITAL EXPERIENCES</div>
-        <div className="line"></div>
-      </div>
+    <section 
+      id="about" 
+      ref={containerRef} 
+      className="about-viewport-section"
+    >
+      {/* 1. Midnight Cyber Architectural Grid */}
+      <div className="about-architectural-grid" aria-hidden="true" />
 
-      <div className="about-right-nav">
-        <div className="nav-item">
-          <span className="num">01</span><span className="line"></span><span className="text">DESIGN.</span>
-        </div>
-        <div className="nav-item">
-          <span className="num">02</span><span className="line"></span><span className="text">CODE.</span>
-        </div>
-        <div className="nav-item">
-          <span className="num">03</span><span className="line"></span><span className="text">IMPACT.</span>
-        </div>
-      </div>
+      {/* 2. Deep Royal Sapphire & Electric Cyan Atmospheric Blooms */}
+      <div className="about-luxury-bloom bloom-royal-blue" aria-hidden="true" />
+      <div className="about-luxury-bloom bloom-electric-cyan" aria-hidden="true" />
+      <div className="about-luxury-bloom bloom-deep-indigo" aria-hidden="true" />
 
-      <motion.div 
-        className="about-top-right-image"
-        initial={{ x: 120, opacity: 0 }}
-        whileInView={{ x: 0, opacity: 1 }}
-        transition={{ duration: 1.4, ease: [0.25, 0.8, 0.25, 1] }}
-        viewport={{ once: false, amount: 0.6 }}
-      >
-        <img src={aboutImage} alt="Sanjeev Portfolio" />
-      </motion.div>
-
-      <div className="about-bottom-left-topo">
-        <svg viewBox="0 0 200 200" preserveAspectRatio="none">
-           <path d="M0,200 Q50,150 100,200 T200,200" fill="none" stroke="#FFD700" strokeWidth="1" opacity="0.1"/>
-           <path d="M0,180 Q50,130 100,180 T200,180" fill="none" stroke="#FFD700" strokeWidth="1" opacity="0.15"/>
-           <path d="M0,160 Q50,110 100,160 T200,160" fill="none" stroke="#FFD700" strokeWidth="1" opacity="0.2"/>
-           <path d="M0,140 Q50,90 100,140 T200,140" fill="none" stroke="#FFD700" strokeWidth="1" opacity="0.1"/>
-           <path d="M0,120 Q50,70 100,120 T200,120" fill="none" stroke="#FFD700" strokeWidth="1" opacity="0.05"/>
-        </svg>
-      </div>
-
-      <div className="about-bottom-right-diag">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-          <line x1="0" y1="100" x2="100" y2="0" stroke="#FFD700" strokeWidth="1" opacity="0.2" />
-          <line x1="20" y1="100" x2="100" y2="20" stroke="#FFD700" strokeWidth="1" opacity="0.2" />
-          <line x1="40" y1="100" x2="100" y2="40" stroke="#FFD700" strokeWidth="1" opacity="0.2" />
-          <line x1="60" y1="100" x2="100" y2="60" stroke="#FFD700" strokeWidth="1" opacity="0.2" />
-          <line x1="80" y1="100" x2="100" y2="80" stroke="#FFD700" strokeWidth="1" opacity="0.2" />
-        </svg>
-      </div>
-
-      {/* Main Content Area */}
-      <div className="about-content">
+      {/* 3. Fluid Non-Boxy Layout Container */}
+      <div className="about-fluid-container">
         
-        {/* Top Bar */}
-        <motion.div 
-          className="about-top"
-          initial={{ y: -80, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 1.2, ease: [0.25, 0.8, 0.25, 1] }}
-          viewport={{ once: false, amount: 0.6 }}
-        >
-          <span className="num">01</span>
-          <span className="line"></span>
-          <span className="text">ABOUT ME</span>
-        </motion.div>
+        {/* Unified Two-Column Layout: Left Narrative + Right Elevated 3D Identity Badge */}
+        <div className="about-editorial-columns">
+          
+          {/* LEFT COLUMN: Hero Grand Title + Narrative Bio + Core Capabilities */}
+          <div className="editorial-col left-col">
+            
+            {/* Left: HI I AM SANJEEV + DYNAMIC ROTATING ROLE (Changes every 2s) */}
+            <div className="about-kinetic-hero">
+              <motion.div
+                className="about-meta-kicker"
+                initial={{ opacity: 0, x: -22 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 1.15, ease: LAZY_EASE }}
+              >
+                <span className="kicker-beacon-dot" />
+                <ScrambleText text="01 // DOSSIER & ARCHITECTURE" className="kicker-id-tag" />
+              </motion.div>
 
-        {/* Hero */}
-        <div className="about-hero">
-          <motion.div 
-            className="hero-text"
-            initial={{ x: -120, opacity: 0 }}
-            whileInView={{ x: 0, opacity: 1 }}
-            transition={{ duration: 1.3, ease: [0.25, 0.8, 0.25, 1] }}
-            viewport={{ once: false, amount: 0.6 }}
-          >
-            <h1>I DON'T JUST<br/>BUILD<br/><span className="yellow">WEBSITES.</span></h1>
-            <div className="hero-line"></div>
-            <h2>I CREATE DIGITAL <span className="yellow">EXPERIENCES</span> THAT<br/>PEOPLE REMEMBER.</h2>
-          </motion.div>
-          <div className="hero-divider">
-            <div className="dot"></div>
+              <h1 className="about-grand-title">
+                <span className="hero-greeting-line">
+                  <SplitWordsReveal
+                    words={['HI,', 'I', 'AM', 'SANJEEV']}
+                    delay={0.14}
+                    stagger={0.08}
+                    duration={1.25}
+                    inView
+                  />
+                </span>
+                <span className="hero-role-line">
+                  <motion.span
+                    className="role-prefix"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 1.1, delay: 0.35, ease: LAZY_EASE }}
+                  >
+                    I AM A{' '}
+                  </motion.span>
+                  <span className="dynamic-role-slot">
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={roles[roleIdx]}
+                        initial={{ opacity: 0, y: 34, filter: "blur(10px)" }}
+                        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                        exit={{ opacity: 0, y: -28, filter: "blur(10px)" }}
+                        transition={{ duration: 0.8, ease: LAZY_EASE }}
+                        className="dynamic-role-text"
+                      >
+                        {roles[roleIdx]}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
+                </span>
+              </h1>
+            </div>
+
+            {/* 01 // Biography & Craft Heading */}
+            <div className="col-header-line">
+              <LineMaskReveal delay={0.15} duration={1.15}>
+                <span className="col-num">01</span>
+              </LineMaskReveal>
+              <LineMaskReveal delay={0.24} duration={1.2}>
+                <span className="col-heading">BIOGRAPHY &amp; CRAFT</span>
+              </LineMaskReveal>
+              <motion.span
+                className="col-hairline"
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 1.35, delay: 0.3, ease: LAZY_EASE }}
+                style={{ transformOrigin: 'left center' }}
+              />
+            </div>
+
+            {/* Narrative Prose */}
+            <div className="editorial-bio-prose">
+              <SoftTextReveal as="p" className="bio-lead-paragraph" delay={0.2} duration={1.3} y={26}>
+                I'm a final year student and passionate web developer who loves{' '}
+                <span className="cyan-glow-word">turning ideas into real, impactful digital experiences</span>. 
+                I build applications that are fast, accessible, and visually engaging.
+              </SoftTextReveal>
+              <SoftTextReveal as="p" className="bio-body-paragraph" delay={0.36} duration={1.3} y={26}>
+                I believe in writing{' '}
+                <span className="cyan-glow-word">clean code</span>, crafting{' '}
+                <span className="cyan-glow-word">smooth animations</span>, and delivering{' '}
+                <span className="cyan-glow-word">seamless user experiences</span>. 
+                My focus is bridging complex logic and beautiful design to build robust, scalable solutions.
+              </SoftTextReveal>
+            </div>
+
+            {/* 02 // Core Capabilities */}
+            <div className="col-header-line" style={{ marginTop: '1.2rem' }}>
+              <LineMaskReveal delay={0.15} duration={1.15}>
+                <span className="col-num">02</span>
+              </LineMaskReveal>
+              <LineMaskReveal delay={0.24} duration={1.2}>
+                <span className="col-heading">CORE CAPABILITIES</span>
+              </LineMaskReveal>
+              <motion.span
+                className="col-hairline"
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 1.35, delay: 0.3, ease: LAZY_EASE }}
+                style={{ transformOrigin: 'left center' }}
+              />
+            </div>
+
+            <div className="editorial-capabilities-grid">
+              {[
+                {
+                  title: 'FULL-STACK ARCHITECTURE',
+                  desc: 'End-to-end web apps with scalable database schemas and modern frontend systems.'
+                },
+                {
+                  title: 'INTERACTIVE MOTION & FRONTEND',
+                  desc: 'Fluid micro-interactions, responsive layouts, and accessible interfaces in React.'
+                },
+                {
+                  title: 'BACKEND & REST APIS',
+                  desc: 'Secure authentication flows, server-side logic, and database management with Node.js.'
+                },
+                {
+                  title: 'UI / UX PROTOTYPING',
+                  desc: 'Bridging Figma design files into pixel-perfect, production-ready code.'
+                }
+              ].map((cap, idx) => (
+                <motion.div
+                  key={cap.title}
+                  className="capability-card"
+                  initial={{ opacity: 0, y: 26 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 1.1, delay: 0.14 * idx, ease: LAZY_EASE }}
+                >
+                  <div className="cap-header">
+                    <span className="cap-sparkle">✦</span>
+                    <LineMaskReveal delay={0.18 + 0.12 * idx} duration={1.1} inline>
+                      <span className="cap-title">{cap.title}</span>
+                    </LineMaskReveal>
+                  </div>
+                  <SoftTextReveal as="p" className="cap-desc" delay={0.28 + 0.12 * idx} duration={1.15} y={14}>
+                    {cap.desc}
+                  </SoftTextReveal>
+                </motion.div>
+              ))}
+            </div>
+
           </div>
+
+          {/* RIGHT COLUMN: 3D Interactive Flippable Identity Card + Bottom Status & Socials */}
+          <div className="editorial-col right-col id-card-col">
+            <IdentityCard3D onExplorePotential={onExplorePotential} />
+
+            {/* Below ID Card: Design • Code • Impact + Active Status + Small Social Icons */}
+            <SoftTextReveal className="id-card-sub-attraction" delay={0.28} duration={1.25} y={22}>
+              
+              {/* 1. Small attractive non-boxy text: Design • Code • Impact */}
+              <div className="sub-ethos-row">
+                <ScrambleText text="DESIGN" className="ethos-word" />
+                <span className="ethos-dot">✦</span>
+                <ScrambleText text="CODE" className="ethos-word" />
+                <span className="ethos-dot">✦</span>
+                <ScrambleText text="IMPACT" className="ethos-word" />
+              </div>
+
+              {/* 2. Available for Internships & Full-Time Roles with blinking active green dot */}
+              <LineMaskReveal delay={0.4} duration={1.1}>
+                <div className="sub-active-status-row">
+                  <span className="active-live-pulse-dot" />
+                  <span className="active-status-text">Available for Internships &amp; Full-Time Roles</span>
+                </div>
+              </LineMaskReveal>
+
+              {/* 3. Small social icons */}
+              <div className="sub-social-links-row">
+                <a 
+                  href="https://github.com/SanjeevSanju1311" 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="sub-social-icon-btn"
+                  title="GitHub"
+                >
+                  <FaGithub size={13} />
+                </a>
+                <a 
+                  href="https://linkedin.com/in/sanjeevk1311" 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="sub-social-icon-btn"
+                  title="LinkedIn"
+                >
+                  <FaLinkedin size={13} />
+                </a>
+                <a 
+                  href="https://www.instagram.com/kongu_sanju_?igsh=dzJ6Ym0xb29rb2Zs" 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="sub-social-icon-btn"
+                  title="Instagram"
+                >
+                  <FaInstagram size={13} />
+                </a>
+              </div>
+
+            </SoftTextReveal>
+
+          </div>
+
         </div>
 
-        {/* Mobile Image (Visible only on smaller screens) */}
-        <motion.div 
-          className="mobile-hero-image"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.25, 0.8, 0.25, 1] }}
-          viewport={{ once: false, amount: 0.6 }}
-        >
-          <img src={aboutImage} alt="Sanjeev Portfolio" />
-        </motion.div>
-
-        {/* Middle (Bio, Skills, Quote) */}
-        <motion.div 
-          className="about-middle"
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, ease: [0.25, 0.8, 0.25, 1], delay: 0.1 }}
-          viewport={{ once: false, amount: 0.6 }}
-        >
-          <div className="bio-col">
-            <p>
-              I'm a final year student and passionate web developer who loves <span className="yellow">turning ideas into real, impactful digital experiences.</span> I build applications that are fast, accessible, and visually engaging.
-              <br/><br/>
-              I believe in writing <span className="yellow">clean code</span>, crafting <span className="yellow">smooth animations</span>, and delivering <span className="yellow">seamless user experiences.</span> My focus is bridging the gap between complex logic and beautiful design to build robust, scalable solutions.
-            </p>
-          </div>
-
-          <div className="mid-divider"></div>
-
-          <div className="quote-col">
-            <div className="quote-mark">“</div>
-            <p>
-              Beyond code, I am committed to building meaningful digital experiences <span className="yellow">that leave a lasting impact on users and the web ecosystem.</span>
-            </p>
-          </div>
-        </motion.div>
-
-        {/* Stats */}
-        <motion.div 
-          className="about-stats"
-          initial={{ y: 50, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 1.4, ease: [0.25, 0.8, 0.25, 1], delay: 0.2 }}
-          viewport={{ once: false, amount: 0.2 }}
-        >
-          <div className="stat-item" onMouseEnter={() => setHoveredStat('projects')} onMouseLeave={() => setHoveredStat(null)}>
-            <span className="num">10+</span>
-            <span className="label yellow">PROJECTS</span>
-            <span className="desc">Completed</span>
-            <AnimatePresence>
-              {hoveredStat === 'projects' && (
-                <motion.div className="stat-tooltip" initial={{opacity:0, y:10}} animate={{opacity:1, y:0}} exit={{opacity:0, y:10}}>
-                  <div className="title">{projectList[activeProjectIdx]}</div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-          
-          <div className="stat-line"></div>
-          
-          <div className="stat-item" onMouseEnter={() => setHoveredStat('hackathons')} onMouseLeave={() => setHoveredStat(null)}>
-            <span className="num">4+</span>
-            <span className="label yellow">HACKATHONS</span>
-            <span className="desc">Participated</span>
-            <AnimatePresence>
-              {hoveredStat === 'hackathons' && (
-                <motion.div className="stat-tooltip" initial={{opacity:0, y:10}} animate={{opacity:1, y:0}} exit={{opacity:0, y:10}}>
-                  <div className="title">{hackathonList[activeHackIdx].name}</div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-          
-          <div className="stat-line"></div>
-          
-          <div className="stat-item" onMouseEnter={() => setHoveredStat('certs')} onMouseLeave={() => setHoveredStat(null)} onClick={() => onExplorePotential && onExplorePotential()}>
-            <span className="num">30+</span>
-            <span className="label yellow">CERTIFICATES</span>
-            <span className="desc">Earned</span>
-            <AnimatePresence>
-              {hoveredStat === 'certs' && (
-                <motion.div className="stat-tooltip" initial={{opacity:0, y:10}} animate={{opacity:1, y:0}} exit={{opacity:0, y:10}}>
-                  <div className="title">View Collection</div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        </motion.div>
       </div>
+
     </section>
   );
 };

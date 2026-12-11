@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Award, Target, FileCheck, ArrowLeft, ExternalLink, GraduationCap, Briefcase, X } from 'lucide-react';
+import { SplitWordsReveal, LineMaskReveal, SoftTextReveal, ScrambleText } from './TextMotion';
+import { LAZY_EASE } from '../utils/motion';
 
 const education = [
   {
@@ -185,13 +187,22 @@ const Potential = ({ onClose }) => {
   }, [selectedItem]);
 
   const tabVariants = {
-    hidden: { opacity: 0, y: 15 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, staggerChildren: 0.1 } }
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.9, ease: LAZY_EASE, staggerChildren: 0.14 }
+    }
   };
 
   const cardVariants = {
-    hidden: { opacity: 0, scale: 0.95, y: 20 },
-    visible: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 100, damping: 15 } }
+    hidden: { opacity: 0, scale: 0.96, y: 26 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: { duration: 1.0, ease: LAZY_EASE }
+    }
   };
 
   const renderGrid = (items) => (
@@ -208,7 +219,7 @@ const Potential = ({ onClose }) => {
           key={idx}
           variants={cardVariants}
           className="potential-card achievement-card"
-          whileHover={{ y: -8, transition: { duration: 0.3 } }}
+          whileHover={{ y: -8, transition: { duration: 0.45, ease: LAZY_EASE } }}
           onClick={() => setSelectedItem(item)}
           style={{ cursor: 'pointer' }}
         >
@@ -217,11 +228,17 @@ const Potential = ({ onClose }) => {
             <span className="card-date">{item.date}</span>
             <span className="card-badge">{item.metric}</span>
           </div>
-          <h3 className="card-title">{item.title}</h3>
-          <h4 className="card-role" style={{ color: 'var(--accent-color)' }}>{item.role}</h4>
-          <p className="card-description">
+          <h3 className="card-title">
+            <LineMaskReveal inView={false} delay={0.1 + idx * 0.08} duration={1.05} inline>
+              {item.title}
+            </LineMaskReveal>
+          </h3>
+          <SoftTextReveal as="h4" className="card-role" style={{ color: 'var(--accent-color)' }} inView={false} delay={0.18 + idx * 0.08} duration={1.0} y={12}>
+            {item.role}
+          </SoftTextReveal>
+          <SoftTextReveal as="p" className="card-description" inView={false} delay={0.24 + idx * 0.08} duration={1.1} y={14}>
             {activeTab === 'internship' ? (item.desc.length > 120 ? item.desc.substring(0, 120) + "..." : item.desc) : item.desc}
-          </p>
+          </SoftTextReveal>
           {activeTab === 'internship' && (
             <span style={{ fontSize: '0.8rem', color: 'var(--accent-color)', marginTop: '0.5rem', display: 'block' }}>Click to show full details</span>
           )}
@@ -251,20 +268,35 @@ const Potential = ({ onClose }) => {
         <header className="potential-nav-header">
           <button className="potential-back-btn premium-glass" onClick={onClose}>
             <ArrowLeft size={18} />
-            <span>BACK TO HOME</span>
+            <ScrambleText text="BACK TO HOME" />
           </button>
-          <div className="potential-logo">POTENTIAL //</div>
+          <ScrambleText text="POTENTIAL //" className="potential-logo" scrambleOnMount />
         </header>
 
         <div className="potential-title-block">
-          <div className="potential-eyebrow">BEYOND THE RESUME</div>
+          <motion.div
+            className="potential-eyebrow"
+            initial={{ opacity: 0, letterSpacing: '5px' }}
+            animate={{ opacity: 1, letterSpacing: '3px' }}
+            transition={{ duration: 1.15, ease: LAZY_EASE }}
+          >
+            <ScrambleText text="BEYOND THE RESUME" scrambleOnMount />
+          </motion.div>
           <h1 className="potential-title">
-            <span className="title-solid">MY</span>{' '}
-            <span className="title-outline">POTENTIAL.</span>
+            <SplitWordsReveal
+              words={[
+                { text: 'MY', className: 'title-solid' },
+                { text: 'POTENTIAL.', className: 'title-outline' }
+              ]}
+              inView={false}
+              delay={0.18}
+              stagger={0.14}
+              duration={1.3}
+            />
           </h1>
-          <p className="potential-subtitle">
+          <SoftTextReveal as="p" className="potential-subtitle" inView={false} delay={0.35} duration={1.25} y={20}>
             A comprehensive look at my competitive records, community engagement, accredited expertise, education, and internships.
-          </p>
+          </SoftTextReveal>
         </div>
 
         <div className="potential-tabs-container">
