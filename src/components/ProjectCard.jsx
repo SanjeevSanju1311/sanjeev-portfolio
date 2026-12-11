@@ -10,6 +10,8 @@ const ProjectCard = ({ project }) => {
           alt={project.title}
           className="project-card-image"
           loading="eager"
+          decoding="sync"
+          fetchPriority="high"
         />
       </div>
 

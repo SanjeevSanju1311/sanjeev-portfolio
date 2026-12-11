@@ -51,8 +51,8 @@ const FluidBackground = () => {
       <canvas
         ref={canvasRef}
         style={{
-          width: '100vw',
-          height: '100vh',
+          width: '100%',
+          height: '100%',
           pointerEvents: 'auto'
         }}
       />
@@ -63,6 +63,15 @@ const FluidBackground = () => {
 const Home = () => {
   const { scrollY } = useScroll();
   const [mantraIdx, setMantraIdx] = useState(0);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 960 : false
+  );
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 960);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const mantras = [
     {
@@ -121,7 +130,7 @@ const Home = () => {
       {/* MAIN HERO CONTENT */}
       <motion.div
         className="hero-editorial-layout"
-        style={{ opacity: fadeOut, y: heroY }}
+        style={isMobile ? undefined : { opacity: fadeOut, y: heroY }}
       >
         {/* TOP BAR */}
         <motion.div

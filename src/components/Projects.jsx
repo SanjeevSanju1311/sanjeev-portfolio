@@ -1,26 +1,26 @@
 import { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, AnimatePresence, useMotionValueEvent } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, ArrowUpRight, ArrowRight, AlertCircle, Sparkles } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import ProjectCard from './ProjectCard';
 import ProjectModal from './ProjectModal';
 import { ScrambleText, SplitWordsReveal } from './TextMotion';
 import { LAZY_EASE } from '../utils/motion';
-import flowcraftImg from '../assets/flowcraft.png';
+import flowcraftImg from '../assets/flowcraft.jpg';
 import studyhubImg from '../assets/studyhub.jpg';
-import upiSplitImg from '../assets/upi split.png';
-import palletteLabImg from '../assets/color palette.png';
-import termsguardImg from '../assets/termsguard.png';
-import collectionImg from '../assets/collection.png';
-import linkifyImg from '../assets/linkify.png';
-import catchyImg from '../assets/catchy.png';
-import luminaImg from '../assets/lumina.png';
-import modaImg from '../assets/moda.png';
-import examImg from '../assets/exam.png';
-import xenthisImg from '../assets/xenthis.png';
-import qrGeneratorImg from '../assets/QR generator.png';
-import calculatorImg from '../assets/calculator.png';
-import todoImg from '../assets/todo.png';
+import upiSplitImg from '../assets/upi split.jpg';
+import palletteLabImg from '../assets/color palette.jpg';
+import termsguardImg from '../assets/termsguard.jpg';
+import collectionImg from '../assets/collection.jpg';
+import linkifyImg from '../assets/linkify.jpg';
+import catchyImg from '../assets/catchy.jpg';
+import luminaImg from '../assets/lumina.jpg';
+import modaImg from '../assets/moda.jpg';
+import examImg from '../assets/exam.jpg';
+import xenthisImg from '../assets/xenthis.jpg';
+import qrGeneratorImg from '../assets/QR generator.jpg';
+import calculatorImg from '../assets/calculator.jpg';
+import todoImg from '../assets/todo.jpg';
 
 const Projects = ({ onShowAll }) => {
   const featuredProjects = mockProjects.slice(0, 5);
@@ -45,25 +45,71 @@ const Projects = ({ onShowAll }) => {
     return () => observer.disconnect();
   }, []);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end']
-  });
+  // Ground-truth scroll tracking: Project 1 stays 100% locked until #projects reaches viewport top
+  useEffect(() => {
+    const updateActiveFromScroll = () => {
+      const el = containerRef.current;
+      if (!el) return;
 
-  // Hold Project 1 cleanly after #projects reaches top (0 -> 0.20), then advance evenly
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    let nextIdx;
-    if (latest < 0.20) nextIdx = 0;
-    else if (latest < 0.37) nextIdx = 1;
-    else if (latest < 0.54) nextIdx = 2;
-    else if (latest < 0.71) nextIdx = 3;
-    else if (latest < 0.87) nextIdx = 4;
-    else nextIdx = 5;
+      const rect = el.getBoundingClientRect();
+      // Lock Project 1 (FlowCraft) until section top reaches the top edge of viewport
+      if (rect.top > 2) {
+        setActiveIndex((prev) => (prev === 0 ? prev : 0));
+        return;
+      }
 
-    if (nextIdx !== activeIndex) {
-      setActiveIndex(nextIdx);
+      const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+
+      let nextIdx;
+      if (progress < 0.20) nextIdx = 0;
+      else if (progress < 0.37) nextIdx = 1;
+      else if (progress < 0.54) nextIdx = 2;
+      else if (progress < 0.71) nextIdx = 3;
+      else if (progress < 0.87) nextIdx = 4;
+      else nextIdx = 5;
+
+      setActiveIndex((prev) => (prev === nextIdx ? prev : nextIdx));
+    };
+
+    updateActiveFromScroll();
+    window.addEventListener('scroll', updateActiveFromScroll, { passive: true });
+    window.addEventListener('resize', updateActiveFromScroll);
+
+    let unsubscribeLenis = null;
+    let checkLenis = null;
+    if (window.__lenis) {
+      window.__lenis.on('scroll', updateActiveFromScroll);
+      unsubscribeLenis = () => window.__lenis?.off('scroll', updateActiveFromScroll);
+    } else {
+      checkLenis = setInterval(() => {
+        if (window.__lenis) {
+          clearInterval(checkLenis);
+          window.__lenis.on('scroll', updateActiveFromScroll);
+          unsubscribeLenis = () => window.__lenis?.off('scroll', updateActiveFromScroll);
+        }
+      }, 100);
     }
-  });
+
+    return () => {
+      window.removeEventListener('scroll', updateActiveFromScroll);
+      window.removeEventListener('resize', updateActiveFromScroll);
+      if (checkLenis) clearInterval(checkLenis);
+      if (unsubscribeLenis) unsubscribeLenis();
+    };
+  }, []);
+
+  // Pre-decode all featured & collection images on mount for 0ms instant switching
+  useEffect(() => {
+    const urls = [...mockProjects.slice(0, 5).map((p) => p.image), collectionImg];
+    urls.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
+    });
+  }, []);
 
   const scrollToProject = (idx) => {
     const el = containerRef.current;
@@ -72,10 +118,15 @@ const Projects = ({ onShowAll }) => {
     const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
     const stopCenters = [0.08, 0.28, 0.45, 0.62, 0.79, 0.94];
     const targetProgress = stopCenters[idx] ?? 0;
-    window.scrollTo({
-      top: startTop + scrollable * targetProgress,
-      behavior: 'smooth'
-    });
+    const targetTop = startTop + scrollable * targetProgress;
+    if (window.__lenis) {
+      window.__lenis.scrollTo(targetTop, { duration: 0.8 });
+    } else {
+      window.scrollTo({
+        top: targetTop,
+        behavior: 'smooth'
+      });
+    }
   };
 
   const isArchiveStop = activeIndex >= featuredProjects.length;
@@ -194,45 +245,65 @@ const Projects = ({ onShowAll }) => {
             </div>
           </header>
 
-          {/* MIDDLE ROW: Static Direct-Swap Card + Open Unboxed Right Spec Rail */}
+          {/* MIDDLE ROW: Pre-Mounted Instant-Swap Cards + Open Unboxed Right Spec Rail */}
           <div className="projects-showcase-grid">
             <div className="project-pull-stage">
-              {!isArchiveStop ? (
-                <div
-                  className="project-card-new project-pull-card"
-                  onClick={() => setSelectedProject(activeProject)}
-                >
-                  <ProjectCard project={activeProject} />
-                </div>
-              ) : (
-                <div
-                  className="project-card-new project-pull-card"
-                  onClick={onShowAll}
-                >
-                  <div className="collection-card-inner">
-                    <img
-                      src={collectionImg}
-                      alt="Project Collection"
-                      className="collection-card-bg"
+              {featuredProjects.map((proj, idx) => {
+                const isCurrent = !isArchiveStop && activeIndex === idx;
+                return (
+                  <div
+                    key={proj.id}
+                    className="project-card-new project-pull-card"
+                    style={{
+                      opacity: isCurrent ? 1 : 0,
+                      visibility: isCurrent ? 'visible' : 'hidden',
+                      zIndex: isCurrent ? 2 : 0,
+                      pointerEvents: isCurrent ? 'auto' : 'none'
+                    }}
+                    onClick={() => isCurrent && setSelectedProject(proj)}
+                    aria-hidden={!isCurrent}
+                  >
+                    <ProjectCard project={proj} />
+                  </div>
+                );
+              })}
+
+              <div
+                className="project-card-new project-pull-card"
+                style={{
+                  opacity: isArchiveStop ? 1 : 0,
+                  visibility: isArchiveStop ? 'visible' : 'hidden',
+                  zIndex: isArchiveStop ? 2 : 0,
+                  pointerEvents: isArchiveStop ? 'auto' : 'none'
+                }}
+                onClick={onShowAll}
+                aria-hidden={!isArchiveStop}
+              >
+                <div className="collection-card-inner">
+                  <img
+                    src={collectionImg}
+                    alt="Project Collection"
+                    className="collection-card-bg"
+                    loading="eager"
+                    decoding="sync"
+                  />
+                  <div className="collection-card-scrim" />
+                  <div className="rotating-border-container">
+                    <motion.div
+                      className="rotating-border-spinner"
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
                     />
-                    <div className="collection-card-scrim" />
-                    <div className="rotating-border-container">
-                      <motion.div
-                        className="rotating-border-spinner"
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
-                      />
-                      <motion.div
-                        className="collection-drawer-btn"
-                        whileHover={{ scale: 1.04 }}
-                        whileTap={{ scale: 0.96 }}
-                      >
-                        <ScrambleText text="Show All Collection" />
-                      </motion.div>
-                    </div>
+                    <motion.div
+                      className="collection-drawer-btn"
+                      whileHover={{ scale: 1.04 }}
+                      whileTap={{ scale: 0.96 }}
+                    >
+                      <ScrambleText text="Show All Collection" />
+                    </motion.div>
                   </div>
                 </div>
-              )}
+              </div>
             </div>
 
             {/* RIGHT SIDE: Open Unboxed Live Demo, GitHub & Tech Stack Spec Rail */}

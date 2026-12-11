@@ -29,7 +29,7 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   max-width: 100%;
 }
@@ -39,7 +39,7 @@ body {
   background-color: var(--bg-color);
   color: var(--text-primary);
   transition: background-color 0.3s ease, color 0.3s ease;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   max-width: 100%;
   position: relative;
@@ -1117,18 +1117,19 @@ section {
   position: relative;
   z-index: 10;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 2.6rem 4rem 3.8rem 4rem;
+  padding: 2.2rem 4rem 0 4rem;
   box-sizing: border-box;
   pointer-events: none;
 }
 
 .hero-top-bar {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   align-items: center;
   width: 100%;
   pointer-events: auto;
@@ -1649,12 +1650,12 @@ section {
   transform: translateY(-3px);
 }
 
-/* FULL-BLEED NEON MARQUEE RIBBON WITH STICKY FIXED TEXT */
+/* FULL-BLEED NEON MARQUEE RIBBON IN CLEAN FLOW */
 .hero-running-marquee {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: auto;
   height: 46px;
   background: #CCFF00;
   overflow: hidden;
@@ -1662,6 +1663,7 @@ section {
   align-items: center;
   z-index: 30;
   pointer-events: auto;
+  flex-shrink: 0;
 }
 
 .marquee-fixed-badge {
@@ -1762,10 +1764,34 @@ section {
 }
 
 @media (max-width: 960px) {
+  .home-section {
+    position: relative;
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .content-on-top {
+    margin-top: 0;
+  }
+
   .hero-editorial-layout {
-    padding: 2rem 1.5rem 5rem 1.5rem;
-    overflow-y: auto;
-    height: 100vh;
+    padding: 2rem 1.4rem 0 1.4rem;
+    overflow: visible;
+    height: auto;
+    min-height: 100dvh;
+    gap: 1.5rem;
+  }
+
+  .hero-top-bar {
+    justify-content: center;
+  }
+
+  .hud-status-badge {
+    padding: 0.38rem 0.95rem;
+    font-size: 0.7rem;
+    letter-spacing: 1.2px;
   }
 
   .hero-nav-links {
@@ -1774,8 +1800,15 @@ section {
 
   .hero-main-grid {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
-    margin-top: 2rem;
+    gap: 2rem;
+    margin-top: 0.75rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .hero-running-marquee {
+    margin-top: 1.25rem;
+    height: 42px;
   }
 
   .hero-right-column {
@@ -2555,10 +2588,12 @@ section {
   }
 
   .projects-sticky-stage {
-    padding: clamp(1rem, 2.2vh, 1.4rem) 5vw clamp(1rem, 2.5vh, 1.5rem);
-    justify-content: flex-start;
+    height: 100vh;
+    height: 100dvh;
+    padding: clamp(0.85rem, 2vh, 1.25rem) 4.5vw clamp(0.85rem, 2vh, 1.25rem);
+    justify-content: center;
     align-items: stretch;
-    overflow-y: auto;
+    overflow: hidden;
   }
 
   .projects-vertical-rail {
@@ -2613,7 +2648,7 @@ section {
   .project-pull-stage {
     width: 100%;
     aspect-ratio: 16 / 9;
-    max-height: 26vh;
+    max-height: 23vh;
     border-radius: 16px;
   }
 
@@ -6195,7 +6230,7 @@ section.skills-scroll-container,
   section.skills-scroll-container,
   .skills-scroll-container {
     height: auto !important;
-    min-height: 100vh;
+    min-height: 0 !important;
     position: relative;
     width: 100%;
     max-width: 100% !important;
@@ -6205,11 +6240,11 @@ section.skills-scroll-container,
 
   .skills-sticky-wrapper {
     position: relative !important;
-    min-height: 100vh;
+    min-height: 0 !important;
     height: auto !important;
-    padding: 24px 0 32px 0 !important;
+    padding: 26px 0 28px 0 !important;
     justify-content: flex-start !important;
-    gap: 12px;
+    gap: 14px;
   }
 
   .skills-header-3d .section-title {
@@ -6217,13 +6252,17 @@ section.skills-scroll-container,
   }
 
   .skills-category-tabs {
-    max-width: 95vw;
-    padding: 3px;
-    gap: 3px;
+    max-width: 94vw;
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: visible;
+    border-radius: 18px;
+    padding: 6px;
+    gap: 5px;
   }
 
   .category-tab-btn {
-    padding: 4px 10px;
+    padding: 5px 10px;
     font-size: 0.68rem;
     gap: 5px;
   }
