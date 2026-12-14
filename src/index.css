@@ -1229,18 +1229,20 @@ section {
 
 .hero-big-name {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(7.5rem, 18vw, 260px);
+  font-size: clamp(4.6rem, 14.5vw, 220px);
   line-height: 0.8;
   letter-spacing: 2px;
   color: #F4F4F0;
   margin: 0;
   text-transform: uppercase;
+  white-space: nowrap;
+  max-width: 100%;
   pointer-events: auto;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), letter-spacing 0.4s ease;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
 }
 
 .hero-big-name:hover {
-  letter-spacing: 6px;
+  transform: translateY(-4px);
   color: #FFFFFF;
 }
 
@@ -2068,14 +2070,17 @@ section {
   aspect-ratio: 16 / 9;
   max-height: 48vh;
   border-radius: 24px;
+  overflow: hidden;
 }
 
+.project-pull-stage > .project-card-new.project-pull-card,
 .project-pull-card {
-  position: absolute;
-  inset: 0;
+  position: absolute !important;
+  inset: 0 !important;
   width: 100%;
   height: 100%;
   cursor: pointer;
+  will-change: opacity, transform;
 }
 
 /* Open Borderless Right Engineering Spec Rail */
@@ -6307,15 +6312,16 @@ section.skills-scroll-container,
 .about-viewport-section {
   position: relative;
   width: 100%;
-  height: 100vh;
-  max-height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
+  height: auto;
+  overflow-x: clip;
+  overflow-y: visible;
   background-color: #020408;
   color: #ffffff;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 0;
+  padding: 0 0 1.25rem;
   box-sizing: border-box;
 }
 
@@ -6542,9 +6548,10 @@ section.skills-scroll-container,
   align-items: center;
   justify-content: flex-start;
   position: relative;
-  min-height: 580px;
-  padding-top: 3.2rem;
-  margin-top: 0.8rem;
+  min-height: 0;
+  padding-top: clamp(1.1rem, 2.2vh, 2rem);
+  margin-top: 0;
+  gap: 0.45rem;
 }
 
 .col-header-line {
@@ -6674,7 +6681,7 @@ section.skills-scroll-container,
 .id-card-3d-stage {
   position: relative;
   width: 100%;
-  height: 580px;
+  height: 556px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -6684,6 +6691,14 @@ section.skills-scroll-container,
   user-select: none;
   padding-top: 0;
   overflow: visible;
+}
+
+@media (max-height: 820px) and (min-width: 1025px) {
+  .id-card-3d-stage {
+    height: 490px;
+    transform: scale(0.88);
+    transform-origin: top center;
+  }
 }
 
 /* Interactive Hint */
@@ -7560,34 +7575,35 @@ section.skills-scroll-container,
   }
 }
 
-/* 3. Small Social Icons */
+/* 3. Crisp High-Contrast Social Icons */
 .sub-social-links-row {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.1rem;
+  gap: 0.85rem;
+  margin-top: 0.3rem;
 }
 
 .sub-social-icon-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #94A3B8;
-  transition: all 0.22s ease;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1.5px solid rgba(56, 189, 248, 0.42);
+  color: #F8FAFC;
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.5);
+  transition: all 0.25s ease;
   text-decoration: none;
 }
 
 .sub-social-icon-btn:hover {
-  background: rgba(56, 189, 248, 0.12);
+  background: rgba(56, 189, 248, 0.24);
   border-color: #38BDF8;
-  color: #38BDF8;
+  color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.45);
 }
 
 /* 5. Redesigned High-Impact Holographic Telemetry Pods (NO gap above!) */

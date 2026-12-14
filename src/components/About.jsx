@@ -197,9 +197,14 @@ const About = ({ onExplorePotential }) => {
           <div className="editorial-col right-col id-card-col">
             <IdentityCard3D onExplorePotential={onExplorePotential} />
 
-            {/* Below ID Card: Design • Code • Impact + Active Status + Small Social Icons */}
-            <SoftTextReveal className="id-card-sub-attraction" delay={0.28} duration={1.25} y={22}>
-              
+            {/* Below ID Card: Design • Code • Impact + Active Status + Crisp Visible Social Icons */}
+            <motion.div
+              className="id-card-sub-attraction"
+              initial={{ opacity: 0.25, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.85, ease: LAZY_EASE }}
+            >
               {/* 1. Small attractive non-boxy text: Design • Code • Impact */}
               <div className="sub-ethos-row">
                 <ScrambleText text="DESIGN" className="ethos-word" />
@@ -210,45 +215,45 @@ const About = ({ onExplorePotential }) => {
               </div>
 
               {/* 2. Available for Internships & Full-Time Roles with blinking active green dot */}
-              <LineMaskReveal delay={0.4} duration={1.1}>
-                <div className="sub-active-status-row">
-                  <span className="active-live-pulse-dot" />
-                  <span className="active-status-text">Available for Internships &amp; Full-Time Roles</span>
-                </div>
-              </LineMaskReveal>
-
-              {/* 3. Small social icons */}
-              <div className="sub-social-links-row">
-                <a 
-                  href="https://github.com/SanjeevSanju1311" 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  className="sub-social-icon-btn"
-                  title="GitHub"
-                >
-                  <FaGithub size={13} />
-                </a>
-                <a 
-                  href="https://linkedin.com/in/sanjeevk1311" 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  className="sub-social-icon-btn"
-                  title="LinkedIn"
-                >
-                  <FaLinkedin size={13} />
-                </a>
-                <a 
-                  href="https://www.instagram.com/kongu_sanju_?igsh=dzJ6Ym0xb29rb2Zs" 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  className="sub-social-icon-btn"
-                  title="Instagram"
-                >
-                  <FaInstagram size={13} />
-                </a>
+              <div className="sub-active-status-row">
+                <span className="active-live-pulse-dot" />
+                <span className="active-status-text">Available for Internships &amp; Full-Time Roles</span>
               </div>
 
-            </SoftTextReveal>
+              {/* 3. High-contrast social icons */}
+              <div className="sub-social-links-row">
+                <a
+                  href="https://github.com/SanjeevSanju1311"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="sub-social-icon-btn"
+                  title="GitHub"
+                  aria-label="GitHub"
+                >
+                  <FaGithub size={17} />
+                </a>
+                <a
+                  href="https://linkedin.com/in/sanjeevk1311"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="sub-social-icon-btn"
+                  title="LinkedIn"
+                  aria-label="LinkedIn"
+                >
+                  <FaLinkedin size={17} />
+                </a>
+                <a
+                  href="https://www.instagram.com/kongu_sanju_?igsh=dzJ6Ym0xb29rb2Zs"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="sub-social-icon-btn"
+                  title="Instagram"
+                  aria-label="Instagram"
+                >
+                  <FaInstagram size={17} />
+                </a>
+              </div>
+            </motion.div>
 
           </div>
 

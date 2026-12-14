@@ -220,10 +220,9 @@ const Projects = ({ onShowAll }) => {
                 <motion.h2
                   key={activeTitle}
                   className="projects-active-big-title"
-                  initial={{ y: '105%', opacity: 0 }}
-                  animate={{ y: '0%', opacity: 1 }}
-                  exit={{ y: '-105%', opacity: 0 }}
-                  transition={{ duration: 0.9, ease: LAZY_EASE }}
+                  initial={{ y: '45%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1, transition: { duration: 0.92, ease: LAZY_EASE } }}
+                  exit={{ y: '-35%', opacity: 0, transition: { duration: 0.28, ease: LAZY_EASE } }}
                 >
                   {activeTitle}
                 </motion.h2>
@@ -234,10 +233,9 @@ const Projects = ({ onShowAll }) => {
                 <motion.p
                   key={activeSubtitle}
                   className="projects-active-subtitle"
-                  initial={{ y: '90%', opacity: 0 }}
-                  animate={{ y: '0%', opacity: 1 }}
-                  exit={{ y: '-90%', opacity: 0 }}
-                  transition={{ duration: 0.95, delay: 0.08, ease: LAZY_EASE }}
+                  initial={{ y: '45%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1, transition: { duration: 0.96, delay: 0.06, ease: LAZY_EASE } }}
+                  exit={{ y: '-35%', opacity: 0, transition: { duration: 0.28, ease: LAZY_EASE } }}
                 >
                   {activeSubtitle}
                 </motion.p>
@@ -245,35 +243,49 @@ const Projects = ({ onShowAll }) => {
             </div>
           </header>
 
-          {/* MIDDLE ROW: Pre-Mounted Instant-Swap Cards + Open Unboxed Right Spec Rail */}
+          {/* MIDDLE ROW: Pre-Mounted Smooth Lazy Crossfade Cards + Open Unboxed Right Spec Rail */}
           <div className="projects-showcase-grid">
             <div className="project-pull-stage">
               {featuredProjects.map((proj, idx) => {
                 const isCurrent = !isArchiveStop && activeIndex === idx;
                 return (
-                  <div
+                  <motion.div
                     key={proj.id}
                     className="project-card-new project-pull-card"
-                    style={{
+                    initial={false}
+                    animate={{
                       opacity: isCurrent ? 1 : 0,
-                      visibility: isCurrent ? 'visible' : 'hidden',
-                      zIndex: isCurrent ? 2 : 0,
+                      scale: isCurrent ? 1 : 0.985
+                    }}
+                    transition={{
+                      opacity: { duration: 0.92, ease: LAZY_EASE },
+                      scale: { duration: 1.05, ease: LAZY_EASE }
+                    }}
+                    style={{
+                      zIndex: isCurrent ? 2 : 1,
                       pointerEvents: isCurrent ? 'auto' : 'none'
                     }}
                     onClick={() => isCurrent && setSelectedProject(proj)}
                     aria-hidden={!isCurrent}
                   >
                     <ProjectCard project={proj} />
-                  </div>
+                  </motion.div>
                 );
               })}
 
-              <div
+              <motion.div
                 className="project-card-new project-pull-card"
-                style={{
+                initial={false}
+                animate={{
                   opacity: isArchiveStop ? 1 : 0,
-                  visibility: isArchiveStop ? 'visible' : 'hidden',
-                  zIndex: isArchiveStop ? 2 : 0,
+                  scale: isArchiveStop ? 1 : 0.985
+                }}
+                transition={{
+                  opacity: { duration: 0.92, ease: LAZY_EASE },
+                  scale: { duration: 1.05, ease: LAZY_EASE }
+                }}
+                style={{
+                  zIndex: isArchiveStop ? 2 : 1,
                   pointerEvents: isArchiveStop ? 'auto' : 'none'
                 }}
                 onClick={onShowAll}
@@ -303,7 +315,7 @@ const Projects = ({ onShowAll }) => {
                     </motion.div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             {/* RIGHT SIDE: Open Unboxed Live Demo, GitHub & Tech Stack Spec Rail */}
@@ -313,10 +325,9 @@ const Projects = ({ onShowAll }) => {
                   <motion.div
                     key={`rail-${activeProject.id}`}
                     className="project-rail-inner"
-                    initial={{ opacity: 0, x: 28 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    transition={{ duration: 0.88, ease: LAZY_EASE }}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0, transition: { duration: 0.95, delay: 0.05, ease: LAZY_EASE } }}
+                    exit={{ opacity: 0, y: -10, transition: { duration: 0.28, ease: LAZY_EASE } }}
                   >
                     <div className="rail-section">
                       <span className="rail-kicker">DEPLOYMENTS &amp; SOURCE</span>
@@ -376,10 +387,9 @@ const Projects = ({ onShowAll }) => {
                   <motion.div
                     key="rail-archive"
                     className="project-rail-inner"
-                    initial={{ opacity: 0, x: 28 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    transition={{ duration: 0.88, ease: LAZY_EASE }}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0, transition: { duration: 0.95, delay: 0.05, ease: LAZY_EASE } }}
+                    exit={{ opacity: 0, y: -10, transition: { duration: 0.28, ease: LAZY_EASE } }}
                   >
                     <div className="rail-section">
                       <span className="rail-kicker">COMPLETE ARCHIVE</span>
@@ -409,10 +419,9 @@ const Projects = ({ onShowAll }) => {
                 <motion.div
                   key={`ps-${activeProject.id}`}
                   className="ps-columns"
-                  initial={{ opacity: 0, y: 22 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -16 }}
-                  transition={{ duration: 0.88, ease: LAZY_EASE }}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0, transition: { duration: 0.95, delay: 0.08, ease: LAZY_EASE } }}
+                  exit={{ opacity: 0, y: -10, transition: { duration: 0.28, ease: LAZY_EASE } }}
                 >
                   <div className="ps-card ps-problem">
                     <motion.div
