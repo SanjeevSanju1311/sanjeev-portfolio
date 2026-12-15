@@ -160,7 +160,7 @@ const Home = () => {
                 transition={{ duration: 1.15, delay: 0.62, ease: LAZY_EASE }}
               >
                 <span className="hero-developer-badge">
-                  <ScrambleText text="DEVELOPER" />
+                  DEVELOPER
                 </span>
               </motion.div>
             </div>

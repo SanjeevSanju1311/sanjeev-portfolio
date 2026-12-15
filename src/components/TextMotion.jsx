@@ -1,8 +1,5 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { LAZY_EASE } from '../utils/motion';
-
-const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*';
 
 /**
  * Slow, lazy staggered character reveal for bold display headlines.
@@ -178,49 +175,33 @@ export const SoftTextReveal = ({
 };
 
 /**
- * Smooth slow glyph-scramble text on hover or initial mount.
+ * Minimal dual-layer vertical slot glide on hover (zero glyph scrambling).
  */
-export const ScrambleText = ({ text, className = '', scrambleOnMount = false }) => {
-  const [display, setDisplay] = useState(text);
-  const frameRef = useRef(null);
-
-  const triggerScramble = useCallback(() => {
-    if (frameRef.current) clearInterval(frameRef.current);
-    let iteration = 0;
-
-    frameRef.current = setInterval(() => {
-      setDisplay(
-        text
-          .split('')
-          .map((char, idx) => {
-            if (char === ' ') return ' ';
-            if (idx < iteration) return text[idx];
-            return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
-          })
-          .join('')
-      );
-
-      iteration += 0.32;
-      if (iteration >= text.length) {
-        clearInterval(frameRef.current);
-        frameRef.current = null;
-        setDisplay(text);
-      }
-    }, 36);
-  }, [text]);
-
-  useEffect(() => {
-    if (scrambleOnMount) {
-      triggerScramble();
-    }
-    return () => {
-      if (frameRef.current) clearInterval(frameRef.current);
-    };
-  }, [scrambleOnMount, triggerScramble]);
-
-  return (
-    <span className={className} onMouseEnter={triggerScramble}>
-      {display}
+export const KineticText = ({ text, className = '', scrambleOnMount = false }) => {
+  const inner = (
+    <span className={`kinetic-text-wrap ${className}`.trim()}>
+      <span className="kinetic-text-primary">{text}</span>
+      <span className="kinetic-text-clone" aria-hidden="true">
+        {text}
+      </span>
     </span>
   );
+
+  if (!scrambleOnMount) {
+    return inner;
+  }
+
+  return (
+    <motion.span
+      style={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'middle' }}
+      initial={{ y: '100%', opacity: 0 }}
+      animate={{ y: '0%', opacity: 1 }}
+      transition={{ duration: 0.75, ease: LAZY_EASE }}
+    >
+      {inner}
+    </motion.span>
+  );
 };
+
+// Backwards-compatible alias used across sections
+export const ScrambleText = KineticText;

@@ -80,6 +80,75 @@ button {
   scrollbar-width: none;
 }
 
+/* --- Minimal Editorial Slot-Glide Text Hover --- */
+.kinetic-text-wrap {
+  display: inline-grid;
+  align-items: center;
+  vertical-align: middle;
+  overflow: hidden;
+  line-height: 1.15;
+}
+
+.kinetic-text-primary,
+.kinetic-text-clone {
+  grid-area: 1 / 1;
+  display: inline-block;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  white-space: inherit;
+  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
+  will-change: transform, opacity;
+}
+
+.kinetic-text-primary {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+.kinetic-text-clone {
+  transform: translateY(115%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kinetic-text-wrap:hover .kinetic-text-primary,
+.rail-btn:hover .kinetic-text-primary,
+.hero-btn-lime:hover .kinetic-text-primary,
+.hero-btn-outline:hover .kinetic-text-primary,
+.hud-action-btn:hover .kinetic-text-primary,
+.potential-cta-btn:hover .kinetic-text-primary,
+.modal-action-btn:hover .kinetic-text-primary,
+.row-action-btn:hover .kinetic-text-primary,
+.id-card-resume-btn:hover .kinetic-text-primary,
+.hud-status-badge:hover .kinetic-text-primary,
+.marquee-fixed-badge:hover .kinetic-text-primary,
+.collection-drawer-btn:hover .kinetic-text-primary,
+.potential-back-btn:hover .kinetic-text-primary,
+.all-projects-close-btn:hover .kinetic-text-primary {
+  transform: translateY(-115%);
+  opacity: 0;
+}
+
+.kinetic-text-wrap:hover .kinetic-text-clone,
+.rail-btn:hover .kinetic-text-clone,
+.hero-btn-lime:hover .kinetic-text-clone,
+.hero-btn-outline:hover .kinetic-text-clone,
+.hud-action-btn:hover .kinetic-text-clone,
+.potential-cta-btn:hover .kinetic-text-clone,
+.modal-action-btn:hover .kinetic-text-clone,
+.row-action-btn:hover .kinetic-text-clone,
+.id-card-resume-btn:hover .kinetic-text-clone,
+.hud-status-badge:hover .kinetic-text-clone,
+.marquee-fixed-badge:hover .kinetic-text-clone,
+.collection-drawer-btn:hover .kinetic-text-clone,
+.potential-back-btn:hover .kinetic-text-clone,
+.all-projects-close-btn:hover .kinetic-text-clone {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
 /* --- Cinematic Section Reveal --- */
 .cinematic-section-reveal {
   transform-origin: bottom center;
@@ -1267,13 +1336,8 @@ section {
   padding: 0.5rem 2.4rem;
   border-radius: 28px;
   text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
   box-sizing: border-box;
-}
-
-.hero-developer-badge:hover {
-  transform: translateY(-4px) scale(1.02);
 }
 
 .hero-big-statement {
